@@ -76,6 +76,27 @@ listed in results_log.csv, protocol decisions in protocol/.
   intended by label pattern, align rates, per-class breakdown.
 - Human comparison (clean only): MPI_human from AV vote counts; clip-level Spearman with model.
 
+## 2026-11-07: Protocol Freeze v2a (degradation design, pre-pilot)
+- File: protocol/PROTOCOL_FREEZE_v2a_07112026.md.
+- Audio: pink noise at active-speech SNR (frames >= max - 40 dB); deterministic seeds.
+  Pilot grid: clean, 20, 10, 5, 0, -5, -10 dB. Speech-shaped noise = sensitivity only.
+- Visual: Gaussian blur on fixed per-clip face crop, sigma = k * W.
+  Pilot grid k: 0, .005, .01, .02, .04, .06, .08. Occlusion excluded.
+- Manipulation check: layer 1 (realized SNR, STOI; SSIM, landmark success);
+  layer 2 hand-crafted probes (eGeMAPS / MediaPipe blendshapes + balanced logistic regression),
+  targets VoiceVote / FaceVote, clean-only training, out-of-fold by actor.
+- Label check (human labels only): calibration pool without the 2,254 analysis clips had
+  VoiceVote = N in 81.9% (H about 1%); all eligible clips: N 57.4%, min 51 clips per class per fold.
+  Decision: probes use all eligible clips; R uses balanced accuracy (chance 1/6).
+- Level rule: R = .75 / .50 / .25 / .10, interpolation + verification (|R - target| <= .07).
+  Grid extension (-15 dB / k = .12) only as outer bracketing bounds. Signal metrics are mandatory
+  diagnostics, not thresholds. Probe adequacy: clean BAcc >= .30 (bootstrap CI reported).
+- Explicit wall: no fusion-model output, MPI, conflict or intended-based outcome may be used to
+  select severity levels.
+- Amends v1.2 §7: severity is an ordered categorical factor; confirmatory test is a linear-trend
+  contrast (-2..+2) on level means; s4 - s0 as sensitivity.
+- Clean-only training for the primary experiment.
+
 ## Next
-- Run the human-side check for v1.2 section 9 (MPI_human computable for all strict clips).
-- Protocol Freeze v2: degradation operators, levels, manipulation check, encoders, training regime.
+- Run the degradation pilot (v2a) and record selected levels in v2b.
+- Then v2c: encoders, fusion heads, training details, seeds.
