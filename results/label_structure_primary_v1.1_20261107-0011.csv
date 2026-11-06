@@ -1,0 +1,6 @@
+cat,pattern,n,w_sum
+agree,agree!=intended,257,136.784046416262
+agree,agree=intended,1336,524.215953583738
+strict,face=intended,393,393.0
+strict,neither=intended,72,72.0
+strict,voice=intended,196,196.0
