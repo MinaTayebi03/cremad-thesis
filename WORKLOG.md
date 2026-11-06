@@ -66,6 +66,16 @@ listed in results_log.csv, protocol decisions in protocol/.
 - Kim et al. (2026, arXiv 2602.20624) read in full: not a threat (label-prompt perturbation and
   modality removal only); supports visual dominance on CREMA-D.
 
+## 2026-11-07: Addendum v1.2 (outcomes and hypotheses)
+- File: protocol/PROTOCOL_FREEZE_v1.2_07112026.md. Written before any model was trained.
+- Six-class output; out-of-fold predictions; no renormalisation to four classes.
+- Primary (strict only, unweighted): MPI = log p(FaceVote) - log p(VoiceVote).
+  H1: MPI rises with audio severity; H2: MPI falls with visual severity.
+  Mixed model with actor and clip random intercepts; Holm across H1/H2; actor cluster bootstrap.
+- Secondary: L_intact Quality x Conflict (agree as control), conventional accuracy/NLL/Brier vs
+  intended by label pattern, align rates, per-class breakdown.
+- Human comparison (clean only): MPI_human from AV vote counts; clip-level Spearman with model.
+
 ## Next
-- Write Addendum v1.2 (outcomes and hypotheses) before any model is run.
-- Then Protocol Freeze v2: degradation operators, levels, manipulation check, training regime.
+- Run the human-side check for v1.2 section 9 (MPI_human computable for all strict clips).
+- Protocol Freeze v2: degradation operators, levels, manipulation check, encoders, training regime.
