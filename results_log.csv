@@ -2,3 +2,4 @@ timestamp,protocol,stage,name,file,sha,seed,inputs,note
 20261106-2148,v1.1,confirmatory,fold_counts_primary,fold_counts_primary_v1.1_20261106-2148.csv,3bc96b47a866,,eligibility_v1_1.csv:b96a4f254411,"v1.1 primary sample, fold x cat"
 20261106-2235,v1.1,confirmatory,fold_counts_primary,fold_counts_primary_v1.1_20261106-2235.csv,3bc96b47a866,,eligibility_v1_1.csv:b96a4f254411,"v1.1 primary sample, fold x cat"
 20261107-0011,v1.1,exploratory,label_structure_primary,label_structure_primary_v1.1_20261107-0011.csv,a5fbd3052e27,,d2_all_clips_v1.csv:42c9b33b7909;eligibility_v1_1.csv:b96a4f254411,"voice/face/MM human majority vs intended label, v1.1 primary"
+20261107-1648,v2a,exploratory,audio_vad_threshold_check,audio_vad_threshold_check_v2a_20261107-1648.csv,fa189f36896a,,,"v2a.1 evidence: 300 random clips, floor_db and active fraction at -40/-30/-20 dB (seed 0)"

@@ -97,6 +97,15 @@ listed in results_log.csv, protocol decisions in protocol/.
   contrast (-2..+2) on level means; s4 - s0 as sensitivity.
 - Clean-only training for the primary experiment.
 
+## 2026-11-07: Addendum v2a.1 (audio reference power)
+- File: protocol/PROTOCOL_FREEZE_v2a.1_07112026.md. Amends v2a §3 only; before any probe output.
+- Implementation QC (300 random clips): noise floor median -25.5 dB re peak (range -46.2 to -9.3);
+  -40 dB threshold selected all frames in most clips (median active fraction 1.00);
+  -20 dB: median 0.58 (0.16 to 1.00).
+- Threshold changed to -20 dB re clip peak; terminology "SNR referenced to high-energy speech
+  frames" (not ITU-T P.56 active speech level).
+- active_fraction_20 and floor_db stored per clip as descriptive QC only.
+
 ## Next
 - Run the degradation pilot (v2a) and record selected levels in v2b.
 - Then v2c: encoders, fusion heads, training details, seeds.
