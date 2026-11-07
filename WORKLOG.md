@@ -106,6 +106,44 @@ listed in results_log.csv, protocol decisions in protocol/.
   frames" (not ITU-T P.56 active speech level).
 - active_fraction_20 and floor_db stored per clip as descriptive QC only.
 
+## 2026-11-07: Audio pilot grid (v2a / v2a.1)
+- Results: results/pilot_audio_grid_v2a.1_20261107-1924.csv, pilot_audio_selection_v2a.1_20261107-1928.csv.
+- Probe adequacy: clean OOF BAcc 0.504 (actor bootstrap 95% CI 0.483-0.524) >= 0.30 -> rule applies.
+- Signal layer: realized SNR within +/-0.5 dB for 100% of clips at every level; STOI 0.88 (20 dB) to
+  0.27 (-10 dB); clipping guard 7.2% (20 dB) to 22.7% (-10 dB).
+- R on grid: 20 dB 0.724; 10 dB 0.311; 5 dB 0.258; 0 dB 0.184; -5 dB 0.089; -10 dB 0.097
+  (isotonic pools -5/-10 at 0.093; probe floor reached).
+- R_analysis < R_rest at every level (degradation removes more probe information in the analysis
+  population), supporting the use of all eligible clips for calibration.
+- CE-based info diagnostic negative even for clean (balanced class weights) -> not interpretable.
+- Interpolated candidates: R 0.50 -> 14.5 dB; 0.25 -> 4.5 dB; 0.10 -> -4.5 dB.
+- DEVIATION (decided before verification): target 0.75 not bracketed at the mild end
+  (R(20 dB) = 0.724 < 0.75; v2a has no mild-end rule). 20 dB taken directly as the s1 candidate,
+  because |R - 0.75| = 0.026 is within the v2a acceptance tolerance (0.07) and the bootstrap CI
+  (0.676-0.774) contains 0.75. No grid extension. To be recorded in v2b.
+- Note for v2c: eGeMAPS is likely more noise-sensitive than the main audio encoder; pre-specify a
+  model-side diagnostic (audio-branch performance vs VoiceVote per level), report-only.
+
+## 2026-11-07: Audio verification (v2a §7 step 4) -> audio levels final
+- Result: results/pilot_audio_verification_v2a.1_20261107-2044.csv (new, independent noise
+  realizations via new level tags).
+- s1 20 dB: R 0.7225 (CI 0.668-0.780), |dev| 0.028
+  s2 14.5 dB: R 0.468 (CI 0.413-0.523), |dev| 0.032
+  s3 4.5 dB: R 0.249 (CI 0.202-0.298), |dev| 0.001
+  s4 -4.5 dB: R 0.085 (CI 0.059-0.111), |dev| 0.015
+  All accepted (|dev| <= 0.07). STOI 0.88 / 0.81 / 0.61 / 0.39; clipping guard 7.3-13.0%.
+- s4 lies at the knee of the probe floor (grid R about 0.09 at -5 and -10 dB).
+- Audio levels to be recorded in v2b: 20, 14.5, 4.5, -4.5 dB.
+
+## 2026-11-07: Visual pilot, operational details fixed before running
+- Face detector for the clean per-clip box (v2a §4 "face-detector boxes"): MediaPipe Face Detector
+  (BlazeFace short range, float16 model), min detection confidence 0.5, highest-score detection per
+  frame, ALL frames of the clean video.
+- Blendshapes: MediaPipe FaceLandmarker (float16 model, num_faces 1) in image mode on each degraded
+  crop. Clips with no landmark frame: prediction from a most-frequent-class (intercept-only) model.
+- Blur: OpenCV GaussianBlur, sigma = k * W, kernel 2*ceil(3*sigma)+1, BGR crop at native resolution.
+- SSIM: scikit-image structural_similarity on grayscale crops, data_range 255.
+
 ## Next
 - Run the degradation pilot (v2a) and record selected levels in v2b.
 - Then v2c: encoders, fusion heads, training details, seeds.

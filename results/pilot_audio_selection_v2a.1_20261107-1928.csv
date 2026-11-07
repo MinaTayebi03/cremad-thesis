@@ -1,0 +1,5 @@
+target,status,interp_snr,candidate_snr
+0.75,NOT BRACKETED at mild end (R(20 dB) < target): no v2a rule -> addendum,,
+0.5,ok,14.572,14.5
+0.25,ok,4.482,4.5
+0.1,ok,-4.601,-4.5
