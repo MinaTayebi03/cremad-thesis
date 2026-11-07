@@ -140,7 +140,18 @@ listed in results_log.csv, protocol decisions in protocol/.
   (BlazeFace short range, float16 model), min detection confidence 0.5, highest-score detection per
   frame, ALL frames of the clean video.
 - Blendshapes: MediaPipe FaceLandmarker (float16 model, num_faces 1) in image mode on each degraded
-  crop. Clips with no landmark frame: prediction from a most-frequent-class (intercept-only) model.
+  crop (crop fixed from the clean video; no re-detection on blurred frames).
+- Failure handling (fixed before any visual probe result):
+  - per clip x level: store landmark_success_rate and the blendshape mean/std over SUCCESSFUL frames;
+  - no zero-vector and no clean-feature substitution;
+  - clips with success rate 0 at a level: clips with complete landmark failure remain in the
+    evaluation and receive the prespecified intercept-only (most-frequent-class) prediction, so that
+    complete feature-extraction failure is represented as loss of usable visual information rather
+    than being removed by complete-case filtering (v2a §6; avoids survivor bias, since failure
+    probability depends on blur severity);
+  - landmark success count/rate is never a probe input feature;
+  - diagnostic only (not used for selection): BAcc/R restricted to clips with success rate > 0,
+    and the failure count per level.
 - Blur: OpenCV GaussianBlur, sigma = k * W, kernel 2*ceil(3*sigma)+1, BGR crop at native resolution.
 - SSIM: scikit-image structural_similarity on grayscale crops, data_range 255.
 
