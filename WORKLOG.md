@@ -155,6 +155,29 @@ listed in results_log.csv, protocol decisions in protocol/.
 - Blur: OpenCV GaussianBlur, sigma = k * W, kernel 2*ceil(3*sigma)+1, BGR crop at native resolution.
 - SSIM: scikit-image structural_similarity on grayscale crops, data_range 255.
 
+## 2026-11-07: Visual layer-1 check and pre-registered visual diagnostics (before any visual probe)
+- Result: results/visual_landmark_success_check_v2a.1_20261107-2219.csv (200 random eligible clips,
+  seed 0, 8 frames each). Face box found for all 200; W median 178 px (101-214).
+- Mean landmark success: 1.00 for k <= 0.02; 0.896 at k 0.04; 0.137 at k 0.06; 0.00 at k 0.08.
+  Share of clips with zero successful frames: 0 for k <= 0.02; 1.5% at 0.04; 70% at 0.06; 100% at 0.08.
+- Informal note (one viewer, one clip; not evidence): expression still recognisable at k 0.04;
+  only a blurred outline at k 0.06.
+- Decisions recorded BEFORE any visual R was computed (no addendum; selection rule unchanged):
+  1. Primary selection = blendshape-probe R, exactly as v2a §6-7.
+  2. Mandatory reporting for every selected visual level: mean landmark_success_rate and % clips with
+     complete landmark failure. If s4 falls between k 0.04 and 0.06, the thesis states that this level
+     enters the region where the geometric facial representation is not recoverable for part of the
+     sample (not described merely as "stronger blur").
+  3. Independent diagnostic probe, landmark-free: HOG on the degraded grayscale crop (resized to
+     64x64 with INTER_AREA after blurring; 9 orientations, 8x8 cells, 2x2 blocks, L2-Hys), mean over
+     the same 8 frames; same clean-only, actor-OOF, balanced logistic regression, same target
+     (FaceVote) and clips; R_HOG by the same BAcc formula.
+     HOG has NO veto power and no role in selection or in changing severities. Only the shape of the
+     dose-response and the approximate location of collapse are compared, not numerical agreement.
+     Interpretation: both decline gradually -> blur reduces visual emotion information; blendshape
+     collapses while HOG retains information -> part of the drop is MediaPipe representation failure;
+     both collapse in the same range -> that severity reaches a very low-information region.
+
 ## Next
 - Run the degradation pilot (v2a) and record selected levels in v2b.
 - Then v2c: encoders, fusion heads, training details, seeds.

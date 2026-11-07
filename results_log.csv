@@ -9,3 +9,5 @@ timestamp,protocol,stage,name,file,sha,seed,inputs,note
 20261107-1924,v2a.1,exploratory,pilot_audio_grid,pilot_audio_grid_v2a.1_20261107-1924.csv,91c17a5c4783,,eligibility_v1_1.csv:b96a4f254411;d2_all_clips_v1.csv:42c9b33b7909,v2a audio pilot: probe BAcc/R + signal diagnostics on grid
 20261107-1928,v2a.1,exploratory,pilot_audio_selection,pilot_audio_selection_v2a.1_20261107-1928.csv,a7f69772cca9,,,"v2a §7 interpolation, before verification"
 20261107-2044,v2a.1,exploratory,pilot_audio_verification,pilot_audio_verification_v2a.1_20261107-2044.csv,eb239eba26e5,,eligibility_v1_1.csv:b96a4f254411,v2a §7 step 4 verification; s1=20 dB taken directly (R=0.724 within tolerance)
+20261107-2211,v2a.1,exploratory,pilot_visual_env,pilot_visual_env_v2a.1_20261107-2211.json,da94584fbf76,,,package versions for v2a visual pilot
+20261107-2219,v2a.1,exploratory,visual_landmark_success_check,visual_landmark_success_check_v2a.1_20261107-2219.csv,4f585a5c8eac,,,layer-1 diagnostic before visual probes: landmark success on 200 random eligible clips (seed 0)
