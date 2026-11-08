@@ -178,6 +178,22 @@ listed in results_log.csv, protocol decisions in protocol/.
      collapses while HOG retains information -> part of the drop is MediaPipe representation failure;
      both collapse in the same range -> that severity reaches a very low-information region.
 
+## 2026-11-09: Visual pilot grid (v2a) -> candidate levels
+- Results: results/pilot_visual_grid_v2a.1_20261109-0147.csv, pilot_visual_selection_v2a.1_20261109-0148.csv.
+- Face boxes (V3): all 7,364 eligible clips, face detected in every frame; W median 174 px (97-244).
+- Probe adequacy: clean blendshape BAcc 0.571 (CI 0.547-0.595) >= 0.30 -> rule applies.
+- Blendshape R: k .005 0.995; .01 0.945; .02 0.586; .04 0.110; .06 -0.017; .08 0.000
+  (isotonic pools .06/.08 at -0.009). R_analysis and R_rest similar at every level.
+- Landmark success: 1.00 up to k .02; 0.90 at .04 (0.9% clips zero); 0.16 at .06 (67%); 0 at .08.
+- Diagnostics (no role in selection): success-only R equals R at k .04 (0.113 vs 0.110), so the drop is
+  not caused by landmark failure. HOG R: .02 0.693; .04 0.328; .06 0.158; .08 0.096 -> HOG declines
+  more gradually. Pre-registered case 2: the blendshape probe collapses while HOG retains information,
+  so part of the blendshape drop reflects MediaPipe representation loss (blendshapes stop encoding
+  expression under blur even when landmarks are found). Reported; selection unchanged.
+- Candidates (interpolated in log k, rounded): 0.75 -> k 0.015; 0.50 -> 0.023; 0.25 -> 0.033; 0.10 -> 0.041.
+  s4 (0.041) lies just above k 0.04, where landmark success is about 0.90, i.e. before the collapse zone.
+- Supervisor report drafted (Claude Doc "MSc Thesis: Scope, Dataset and Contributions").
+
 ## Next
 - Run the degradation pilot (v2a) and record selected levels in v2b.
 - Then v2c: encoders, fusion heads, training details, seeds.

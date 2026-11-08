@@ -14,3 +14,6 @@ timestamp,protocol,stage,name,file,sha,seed,inputs,note
 20261108-1101,v2a.1,exploratory,pilot_visual_env,pilot_visual_env_v2a.1_20261108-1101.json,da94584fbf76,,,package versions for v2a visual pilot
 20261108-1108,v2a.1,exploratory,visual_landmark_success_check,visual_landmark_success_check_v2a.1_20261108-1108.csv,4f585a5c8eac,,,layer-1 diagnostic before visual probes: landmark success on 200 random eligible clips (seed 0)
 20261108-1914,v2a.1,exploratory,visual_face_boxes,visual_face_boxes_v2a.1_20261108-1914.csv,79df0a8f0364,,,"v2a §4 fixed clean face boxes for all 7,364 eligible clips (BlazeFace, all frames, sequential)"
+20261108-2345,v2a.1,exploratory,visual_landmark_success_check,visual_landmark_success_check_v2a.1_20261108-2345.csv,4f585a5c8eac,,,layer-1 diagnostic before visual probes: landmark success on 200 random eligible clips (seed 0)
+20261109-0147,v2a.1,exploratory,pilot_visual_grid,pilot_visual_grid_v2a.1_20261109-0147.csv,da83d95733b1,,eligibility_v1_1.csv:b96a4f254411;d2_all_clips_v1.csv:42c9b33b7909,v2a visual pilot: blendshape BAcc/R (selection) + HOG and success-only R (diagnostic only)
+20261109-0148,v2a.1,exploratory,pilot_visual_selection,pilot_visual_selection_v2a.1_20261109-0148.csv,77492fbee2ee,,,"v2a §7 interpolation in log k, blendshape R only"
