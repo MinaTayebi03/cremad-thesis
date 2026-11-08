@@ -11,3 +11,6 @@ timestamp,protocol,stage,name,file,sha,seed,inputs,note
 20261107-2044,v2a.1,exploratory,pilot_audio_verification,pilot_audio_verification_v2a.1_20261107-2044.csv,eb239eba26e5,,eligibility_v1_1.csv:b96a4f254411,v2a §7 step 4 verification; s1=20 dB taken directly (R=0.724 within tolerance)
 20261107-2211,v2a.1,exploratory,pilot_visual_env,pilot_visual_env_v2a.1_20261107-2211.json,da94584fbf76,,,package versions for v2a visual pilot
 20261107-2219,v2a.1,exploratory,visual_landmark_success_check,visual_landmark_success_check_v2a.1_20261107-2219.csv,4f585a5c8eac,,,layer-1 diagnostic before visual probes: landmark success on 200 random eligible clips (seed 0)
+20261108-1101,v2a.1,exploratory,pilot_visual_env,pilot_visual_env_v2a.1_20261108-1101.json,da94584fbf76,,,package versions for v2a visual pilot
+20261108-1108,v2a.1,exploratory,visual_landmark_success_check,visual_landmark_success_check_v2a.1_20261108-1108.csv,4f585a5c8eac,,,layer-1 diagnostic before visual probes: landmark success on 200 random eligible clips (seed 0)
+20261108-1914,v2a.1,exploratory,visual_face_boxes,visual_face_boxes_v2a.1_20261108-1914.csv,79df0a8f0364,,,"v2a §4 fixed clean face boxes for all 7,364 eligible clips (BlazeFace, all frames, sequential)"
