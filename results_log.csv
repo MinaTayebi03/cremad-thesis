@@ -18,3 +18,7 @@ timestamp,protocol,stage,name,file,sha,seed,inputs,note
 20261109-0147,v2a.1,exploratory,pilot_visual_grid,pilot_visual_grid_v2a.1_20261109-0147.csv,da83d95733b1,,eligibility_v1_1.csv:b96a4f254411;d2_all_clips_v1.csv:42c9b33b7909,v2a visual pilot: blendshape BAcc/R (selection) + HOG and success-only R (diagnostic only)
 20261109-0148,v2a.1,exploratory,pilot_visual_selection,pilot_visual_selection_v2a.1_20261109-0148.csv,77492fbee2ee,,,"v2a §7 interpolation in log k, blendshape R only"
 20261109-0417,v2a.1,exploratory,pilot_visual_verification,pilot_visual_verification_v2a.1_20261109-0417.csv,19f14752f471,,eligibility_v1_1.csv:b96a4f254411,v2a §7 step 4 visual verification
+20261109-1354,v2a.1,exploratory,pilot_visual_env,pilot_visual_env_v2a.1_20261109-1354.json,da94584fbf76,,,re-run after session restart to define run_probes_v; should be identical to 20261109-0147
+20261109-1402,v2a.1,exploratory,visual_landmark_success_check,visual_landmark_success_check_v2a.1_20261109-1402.csv,4f585a5c8eac,,,layer-1 diagnostic before visual probes: landmark success on 200 random eligible clips (seed 0)
+20261109-1410,v2a.1,exploratory,pilot_visual_grid,pilot_visual_grid_v2a.1_20261109-1410.csv,da83d95733b1,,eligibility_v1_1.csv:b96a4f254411;d2_all_clips_v1.csv:42c9b33b7909,v2a visual pilot: blendshape BAcc/R (selection) + HOG and success-only R (diagnostic only)
+20261109-1417,v2a.1,exploratory,pilot_visual_verification,pilot_visual_verification_v2a.1_20261109-1417.csv,19f14752f471,,eligibility_v1_1.csv:b96a4f254411,v2a §7 step 4 visual verification

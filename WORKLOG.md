@@ -194,6 +194,14 @@ listed in results_log.csv, protocol decisions in protocol/.
   s4 (0.041) lies just above k 0.04, where landmark success is about 0.90, i.e. before the collapse zone.
 - Supervisor report drafted (Claude Doc "MSc Thesis: Scope, Dataset and Contributions").
 
+## 2026-11-09: Visual verification -> Protocol Freeze v2b (final severity levels)
+- Result: results/pilot_visual_verification_v2a.1_20261109-1417.csv.
+- Visual: s1 k .015 R 0.817 (dev 0.067); s2 .023 0.495 (0.006); s3 .033 0.301 (0.051);
+  s4 .041 0.107 (0.007). All accepted. HOG diag 0.797 / 0.624 / 0.449 / 0.315 (gradual).
+  Landmark success 1.00 / 1.00 / 0.98 / 0.89; zero-success clips 0 / 0 / 0.2% / 1.5%.
+- File: protocol/PROTOCOL_FREEZE_v2b_09112026.md. Final levels:
+  audio 20 / 14.5 / 4.5 / -4.5 dB; visual k 0.015 / 0.023 / 0.033 / 0.041.
+- Deviations D1 (audio s1 taken directly) and D2 (v2a.1 threshold) recorded.
+
 ## Next
-- Run the degradation pilot (v2a) and record selected levels in v2b.
-- Then v2c: encoders, fusion heads, training details, seeds.
+- v2c: encoders, fusion heads, training settings, seeds, model-side manipulation diagnostic.
