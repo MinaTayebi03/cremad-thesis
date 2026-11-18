@@ -203,5 +203,30 @@ listed in results_log.csv, protocol decisions in protocol/.
   audio 20 / 14.5 / 4.5 / -4.5 dB; visual k 0.015 / 0.023 / 0.033 / 0.041.
 - Deviations D1 (audio s1 taken directly) and D2 (v2a.1 threshold) recorded.
 
+## 2026-11-09: Supervisor report rewrite (sections 1-8) - decisions noted
+- Title: "Reliability-Dependent Modality Preference of Multimodal Models under Cross-Modal Conflict".
+- Fusion-strategy comparison removed as a research question (sensitivity analysis only, see Next).
+- RQ2 presented as exploratory (no confirmatory directional hypothesis), consistent with v1.2 S1.
+- RQ4 analysis unchanged from v1.2 §9 (MPI_human, Spearman, actor bootstrap). A directional-agreement
+  summary (share of clips where human and model favour the same modality) may be added later as
+  descriptive/exploratory only; it is not part of the pre-specified analysis.
+
+## 2026-11-09: Research concept rewritten (Word, 15 sections)
+- File: Thesis_Research_Concept_09112026.docx (structure of the original concept document kept;
+  content updated with v1-v2b decisions, literature audit and pilot results).
+- References marked "[to be verified/completed]": Collignon et al. (2008) volume/pages;
+  AV-EMO-Reasoning and bioRxiv McGurk study authors; Portillo Lopez first name.
+
+## 2026-11-15: Concept document updated (reliability definition)
+- File: Thesis_Research_Concept_15112026.docx. Added an explicit definition of modality reliability
+  before the Section 4 table: property of the input signal (not the model's confidence), independent of
+  agreement/conflict, manipulated relative to each clip's clean recording, quantified by R(s) for
+  calibration only.
+
 ## Next
 - v2c: encoders, fusion heads, training settings, seeds, model-side manipulation diagnostic.
+- v2c must also fix, before any RQ1/H1/H2 result is seen (decided 2026-11-09):
+  - one PRIMARY fusion model, chosen by a criterion defined in advance and independent of H1/H2
+    results; H1 and H2 are confirmatory only on this model (Holm across these two tests);
+  - any second fusion model repeats the degradation/MPI analysis as a sensitivity analysis, not a
+    second set of confirmatory tests; fusion-strategy comparison is not a separate research question.
