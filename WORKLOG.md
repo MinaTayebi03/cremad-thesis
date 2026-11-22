@@ -230,3 +230,11 @@ listed in results_log.csv, protocol decisions in protocol/.
     results; H1 and H2 are confirmatory only on this model (Holm across these two tests);
   - any second fusion model repeats the degradation/MPI analysis as a sensitivity analysis, not a
     second set of confirmatory tests; fusion-strategy comparison is not a separate research question.
+
+## 2026-11-22: feature extraction (v2c)
+- Protocol v2c frozen 2026-11-18; sha256 of protocol and frozen inputs recorded in results/freeze_hashes_v2c_*.csv.
+- Extract_features_v2c.ipynb run: HuBERT-Base 13-layer time-mean features and DINOv2 ViT-B/14 CLS (16 frames, mean) for 7,364 clean eligible clips; degraded s1-s4 for the 2,254 analysis clips (audio and visual). Files in features_v2c/ (sanity record: feature_extraction_sanity_v2c_20261122-1537).
+- Sanity: shapes as expected; feature distance to clean non-decreasing with severity (audio 0.088/0.155/0.316/0.460; visual 0.058/0.150/0.252/0.322).
+- Clipping guard (audio, s1-s4): analysis population 18.5/18.9/21.8/30.8%, other eligible clips 2.0/2.1/2.5/4.7%, all eligible 7.0/7.2/8.4/12.7% (matches v2b pilot 7.3/7.4/8.5/13.0 on the eligible pool). Cause: the analysis population (ANG/DIS/FEA/HAP) is louder. To report as a limitation; sensitivity (H1 on never-guarded clips) to be pre-specified in an addendum before any MPI is seen.
+- Implementation choices not fixed by the protocol: cv2 INTER_CUBIC for the 224x224 resize; DINOv2 run with fp16 autocast.
+- Next: supervisor meeting, then training code (M3 gate first, then M1/M2).

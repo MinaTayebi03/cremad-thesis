@@ -1,0 +1,6 @@
+name,path,sha256,utc
+protocol_v2c,PROTOCOL_FREEZE_v2c_18112026.md,c91fb549be00beabe3937d0a97b301d516bdb0f50f4ea8542635a8a3e0f920de,2026-11-22T11:20:35
+face_boxes,results/visual_face_boxes_v2a.1_20261108-1914.csv,79df0a8f0364efabe7721803fa76b6892c52fde0836fad9b99d956fdb78fadda,2026-11-22T11:20:35
+eligibility,eligibility_v1_1.csv,b96a4f254411526b3d92a54628b6744bdeac44dd94ff0ec578ce4a1719c3dff1,2026-11-22T11:20:35
+frozen_cells,frozen_cells_v1.csv,d14ad5d6bf62de9a3b8a72572ccaa7bb9204411fd36991f1bf6af0a631cb86b8,2026-11-22T11:20:35
+d2_all_clips,d2_all_clips_v1.csv,42c9b33b79096d545f693fbfa70e60e5194696088abaa362b5411cf93adba356,2026-11-22T11:20:35

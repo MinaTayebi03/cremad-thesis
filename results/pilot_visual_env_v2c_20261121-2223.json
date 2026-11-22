@@ -1,0 +1,6 @@
+{
+  "mediapipe": "1.2.3",
+  "opencv": "5.0.0",
+  "skimage": "0.25.2",
+  "sklearn": "1.6.1"
+}
