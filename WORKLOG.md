@@ -223,18 +223,17 @@ listed in results_log.csv, protocol decisions in protocol/.
   agreement/conflict, manipulated relative to each clip's clean recording, quantified by R(s) for
   calibration only.
 
-## Next
-- v2c: encoders, fusion heads, training settings, seeds, model-side manipulation diagnostic.
-- v2c must also fix, before any RQ1/H1/H2 result is seen (decided 2026-11-09):
-  - one PRIMARY fusion model, chosen by a criterion defined in advance and independent of H1/H2
-    results; H1 and H2 are confirmatory only on this model (Holm across these two tests);
-  - any second fusion model repeats the degradation/MPI analysis as a sensitivity analysis, not a
-    second set of confirmatory tests; fusion-strategy comparison is not a separate research question.
+## 2026-11-25: Protocol Freeze v2c (models, training, diagnostics)
+- File: protocol/PROTOCOL_FREEZE_v2c_25112026.md. Written before any main multimodal model was trained.
+- Encoders (frozen): HuBERT-Base (13 time-averaged layers, static learned layer weights) and DINOv2
+  ViT-B/14 (16 frames, 15-85% window, fixed face crop -> degradation -> CLS -> mean).
+- M1 primary: concat + MLP (256, ReLU, dropout 0.3), no explicit reliability mechanism; H1/H2
+  confirmatory on M1 only.
+- M2 sensitivity: two unimodal MLP experts + class-prior-corrected PoE (new decision).
+- M3 diagnostic: linear heads on VoiceVote/FaceVote (balanced); adequacy gate clean BAcc >= 0.30.
+- Training: intended emotion, all eligible clips, unweighted CE, fixed hyperparameters (no search),
+  15% validation actors, early stopping patience 10, batch 64, 5 seeds; MPI per seed then averaged.
+- Earlier "shared unimodal heads" suggestion discarded.
 
-## 2026-11-22: feature extraction (v2c)
-- Protocol v2c frozen 2026-11-18; sha256 of protocol and frozen inputs recorded in results/freeze_hashes_v2c_*.csv.
-- Extract_features_v2c.ipynb run: HuBERT-Base 13-layer time-mean features and DINOv2 ViT-B/14 CLS (16 frames, mean) for 7,364 clean eligible clips; degraded s1-s4 for the 2,254 analysis clips (audio and visual). Files in features_v2c/ (sanity record: feature_extraction_sanity_v2c_20261122-1537).
-- Sanity: shapes as expected; feature distance to clean non-decreasing with severity (audio 0.088/0.155/0.316/0.460; visual 0.058/0.150/0.252/0.322).
-- Clipping guard (audio, s1-s4): analysis population 18.5/18.9/21.8/30.8%, other eligible clips 2.0/2.1/2.5/4.7%, all eligible 7.0/7.2/8.4/12.7% (matches v2b pilot 7.3/7.4/8.5/13.0 on the eligible pool). Cause: the analysis population (ANG/DIS/FEA/HAP) is louder. To report as a limitation; sensitivity (H1 on never-guarded clips) to be pre-specified in an addendum before any MPI is seen.
-- Implementation choices not fixed by the protocol: cv2 INTER_CUBIC for the 224x224 resize; DINOv2 run with fp16 autocast.
-- Next: supervisor meeting, then training code (M3 gate first, then M1/M2).
+## Next
+- Implement v2c: embedding extraction (audio, visual), M3 adequacy gate, then M1/M2 training and evaluation.
