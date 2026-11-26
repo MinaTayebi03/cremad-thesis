@@ -1,0 +1,32 @@
+{
+  "checkpoint": "facebook/dinov2-base",
+  "frames_per_clip": 16,
+  "window": [
+    0.15,
+    0.85
+  ],
+  "resize": "224x224 bilinear, aspect not preserved",
+  "normalisation": "ImageNet",
+  "representation": "pooler_output (CLS after final norm), mean over 16 frames",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "opencv": "4.14.0",
+  "n_clips": 7364,
+  "levels": {
+    "clean": 0.0,
+    "s1": 0.015,
+    "s2": 0.023,
+    "s3": 0.033,
+    "s4": 0.041
+  },
+  "decoded_frames": {
+    "count": 7364.0,
+    "mean": 76.24239543726236,
+    "std": 15.206399809207758,
+    "min": 38.0,
+    "25%": 65.0,
+    "50%": 75.0,
+    "75%": 85.0,
+    "max": 150.0
+  }
+}
