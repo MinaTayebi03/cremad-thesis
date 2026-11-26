@@ -1,0 +1,20 @@
+{
+  "checkpoint": "facebook/hubert-base-ls960",
+  "do_normalize": true,
+  "storage_dtype": "float16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "n_clips": 7364,
+  "shape_per_condition": [
+    7364,
+    13,
+    768
+  ],
+  "levels": {
+    "clean": null,
+    "s1": 20.0,
+    "s2": 14.5,
+    "s3": 4.5,
+    "s4": -4.5
+  }
+}
