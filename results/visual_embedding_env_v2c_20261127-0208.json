@@ -1,0 +1,23 @@
+{
+  "checkpoint": "facebook/dinov2-base",
+  "frames_per_clip": 16,
+  "window": [
+    0.15,
+    0.85
+  ],
+  "resize": "224x224 bilinear, aspect not preserved",
+  "normalisation": "ImageNet",
+  "representation": "pooler_output (CLS after final norm), mean over 16 frames",
+  "storage_dtype": "float16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.22.1",
+  "opencv": "4.14.0",
+  "n_clips": 7364,
+  "levels": {
+    "clean": 0.0,
+    "s1": 0.015,
+    "s2": 0.023,
+    "s3": 0.033,
+    "s4": 0.041
+  }
+}
