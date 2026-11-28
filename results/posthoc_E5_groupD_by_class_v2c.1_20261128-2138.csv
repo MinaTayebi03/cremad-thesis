@@ -1,0 +1,5 @@
+cls,n_face_label,n_voice_label,dlogp_as_face_label,dlogp_as_voice_label,dlogp_class_all_D
+ANG,128,196,-10.035307,-8.157431,-7.835324
+DIS,152,119,-1.4747529,-1.135863,-0.5916407
+FEA,67,146,0.9229679,2.1360533,2.676073
+HAP,132,18,-3.6001866,-3.7877698,-3.564059
