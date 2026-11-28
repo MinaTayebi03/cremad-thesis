@@ -235,5 +235,54 @@ listed in results_log.csv, protocol decisions in protocol/.
   15% validation actors, early stopping patience 10, batch 64, 5 seeds; MPI per seed then averaged.
 - Earlier "shared unimodal heads" suggestion discarded.
 
+## 2026-11-25/26: Audio embeddings extracted (v2c stage 1)
+- HuBERT-Base (facebook/hubert-base-ls960), frozen; feature extractor do_normalize = True (per-utterance
+  waveform normalisation; SNR within the mixture unaffected). torch 2.14.1, transformers 5.22.1, Tesla T4.
+- 7,364 clips x 5 conditions (clean, s1-s4), 13 time-averaged layers x 768; 14.2 min.
+- Implementation check (not an outcome): mean cosine clean vs degraded 0.934 / 0.875 / 0.726 / 0.583
+  for s1-s4. Results: results/audio_embedding_sanity_v2c_20261125-2232.csv, audio_embedding_env_v2c_20261125-2232.json.
+
+## 2026-11-26: Visual embeddings extracted (v2c stage 2)
+- DINOv2 ViT-B/14 (facebook/dinov2-base), frozen; pooler_output (CLS after final norm), mean over 16 frames;
+  sequential decoding, 15-85% window, fixed clean face crop -> blur (v2b) -> 224x224 bilinear -> ImageNet norm.
+- 7,364 clips x 5 conditions; 97 min on Tesla T4. Decoded frames per clip 38-150 (median 75).
+- One-clip test: 5 sample crops showed gradual blur with the whole face visible at every level.
+- Implementation check (not an outcome): mean cosine clean vs degraded 0.940 / 0.844 / 0.747 / 0.678
+  for s1-s4. Results: results/visual_embedding_sanity_v2c_20261126-2311.csv, visual_embedding_env_v2c_20261126-2311.json.
+
+## 2026-11-27: Embedding files lost (Drive full) -> audio re-extracted and verified
+- Both embedding folders were found empty except files.csv: Google Drive storage was full, so large files
+  written from Colab never finished uploading although the code printed "saved". Small result files survived.
+- Drive space freed. Implementation change (not a protocol change): embeddings stored as float16 (overflow
+  checked), chunks deleted immediately after assembly, drive.flush_and_unmount() + remount, and files
+  verified by reading them back FROM Drive.
+- Audio re-extraction: 14.4 min; 5 files x 147.0 MB on Drive; mean cosine clean vs s1-s4 identical to the
+  first run (abs diff 0.00000). Results: results/audio_embedding_sanity_v2c_20261127-0013.csv.
+
+## 2026-11-28: M3 diagnostics and adequacy gate (v2c stage 3)
+- Result: results/m3_diagnostic_gate_v2c_20261128-1329.csv (confirmatory gate).
+- Gate PASSED for both encoders: M3-A clean OOF BAcc 0.544 (CI 0.526-0.561, n 6,726);
+  M3-V 0.517 (CI 0.491-0.541, n 6,900). No addendum needed; M1/M2 training may proceed.
+- Model-side diagnostic R_model (report only, no effect on levels):
+  audio s1-s4 = 0.526 / 0.336 / 0.078 / 0.046; visual = 0.582 / 0.267 / 0.179 / 0.131.
+  Compared with pilot probe R (audio 0.72/0.47/0.25/0.09; visual 0.82/0.50/0.30/0.11), the main encoders lose
+  MORE emotion information at most levels -> degradation clearly reaches the representations used by M1/M2.
+  Audio declines faster than visual at the model level (s3: 0.08 vs 0.18): approximate cross-modal matching
+  from the probe calibration is weaker at encoder level, so H1 and H2 effect sizes are not compared directly.
+- Interpretation caveat: R_model mixes information loss with clean-to-degraded distribution shift of a
+  clean-trained head (same as the probes); M3-A uses the simple layer mean (v2c §5).
+- Visual re-extraction (2026-11-27): 5 files x 11.3 MB on Drive; mean cosine clean vs s1-s4 identical to the
+  first run (abs diff 0.00000); decoded frames 38-150 (median 75), identical to the first run.
+  Results: results/visual_embedding_sanity_v2c_20261127-0208.csv.
+
+## 2026-11-28: M1/M2 trained (lr 1e-3) and Addendum v2c.1 (before any outcome)
+- Training (v2c settings): 5 folds x 5 seeds x 3 models, 12.4 min on CPU; actor overlap train/val/test 0;
+  same seed -> identical probabilities. Predictions (5 seeds x 9 conditions x 7,364 clips x 6) verified on
+  Drive (32.3 MB). Training log: results/training_log_v2c_20261128-1738.csv.
+- Clean validation dynamics: best epoch median 0 for M1 and M2-V, 3 for M2-A (boundary optimum).
+- Decision (no outcome seen): Addendum v2c.1 (protocol/PROTOCOL_FREEZE_v2c.1_28112026.md): learning rate
+  1e-3 -> 1e-4 for all three models, single pre-announced change, no further tuning. Primary = lr 1e-4;
+  sensitivity = original lr 1e-3 predictions (kept, renamed). Same folds, actors, seeds, conditions.
+
 ## Next
-- Implement v2c: embedding extraction (audio, visual), M3 adequacy gate, then M1/M2 training and evaluation.
+- Archive lr 1e-3 predictions, retrain with lr 1e-4, verify; then open the analysis notebook (H1/H2 first).
