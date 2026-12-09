@@ -284,5 +284,102 @@ listed in results_log.csv, protocol decisions in protocol/.
   1e-3 -> 1e-4 for all three models, single pre-announced change, no further tuning. Primary = lr 1e-4;
   sensitivity = original lr 1e-3 predictions (kept, renamed). Same folds, actors, seeds, conditions.
 
+## 2026-11-28: M1/M2 retrained with lr 1e-4 (v2c.1 primary)
+- Original lr 1e-3 predictions archived unchanged as predictions_v2c/predictions_v2c_lr1e-3.npz (+ train_log_lr1e-3.csv).
+- New predictions: predictions_v2c1/predictions_v2c.1_lr1e-4.npz (32.3 MB, verified on Drive; same folds,
+  actors, seeds, conditions). Training log: results/training_log_lr1e-4_v2c.1_20261128-1848.csv.
+- Best epoch (median, range): M1 10 (6-19); M2-A 31 (24-37); M2-V 4 (2-6). No run at epoch 0 or at the
+  100-epoch maximum -> validation optimum now inside the searched range for all runs.
+- No outcome computed yet. Next: analysis notebook, H1/H2 confirmatory tests first.
+
+## 2026-11-28: CONFIRMATORY RESULT - H1/H2 on M1 (v2c.1 primary)
+- Result: results/H1_H2_confirmatory_v2c.1_20261128-1957.csv. Run once, exactly as pre-specified
+  (MPI per seed then averaged; mixed model MPI ~ C(sev) with actor random intercept and clip variance
+  component within actor, REML; trend contrast -2..+2 on level means; Holm across H1/H2). Converged, no warnings.
+- Implementation fix before any number was shown: contrast matrix passed as 2-D to t_test (code error only).
+- H1 (audio degraded, predicted +): estimate -0.619, SE 0.380, z -1.63, p 0.103 (Holm 0.103) -> NOT SUPPORTED
+  (direction opposite to prediction, not significant).
+- H2 (visual degraded, predicted -): estimate -0.874, SE 0.139, z -6.29, p < 0.001 (Holm < 0.001) -> SUPPORTED.
+- Pattern = asymmetric (concept document Section 12, "only one supported"). M3 showed audio degradation
+  reaches the HuBERT representation (R_model 0.05 at s4), so the null H1 is not explained by an ineffective
+  manipulation. Any explanation of the asymmetry is exploratory.
+
+## 2026-11-28: Pre-specified robustness and sensitivity for H1/H2 (descriptive, no new tests)
+- Results: results/H1_H2_robustness_v2c.1_20261128-2032.csv, H1_H2_sensitivity_v2c.1_20261128-2033.csv.
+- Baseline clean MPI (s0) = 1.01 (model favours the face-perceived emotion on clean conflict clips).
+- H2 (visual): level means 1.01 / 1.01 / 0.88 / 0.74 / 0.71; actor bootstrap 95% CI of contrast -1.54 to -0.21;
+  s4-s0 -0.30; 5/5 seeds in predicted direction; lr 1e-3: -0.89 (z -6.06); M2 PoE: -0.38 (z -4.66).
+  -> robust to bootstrap, seed, learning rate and fusion rule; no change at s1.
+- H1 (audio): level means 1.01 / 1.35 / 1.28 / 0.99 / 0.88 (non-monotonic: rise at s1, then decline below
+  baseline); adjacent diffs +0.34 / -0.06 / -0.29 / -0.11; s4-s0 -0.13; bootstrap CI -2.68 to 1.40 (wide:
+  strong actor heterogeneity); 0/5 seeds in predicted direction; lr 1e-3: -0.41 (p 0.37); M2 PoE: -0.66 (p 0.078).
+- Observation (exploratory hypothesis, not a finding): PoE, which reweights when an expert becomes flatter,
+  also fails H1 -> the severely degraded audio expert may not become flatter but confidently wrong
+  (out-of-distribution representation). To be examined as a clearly labelled exploratory analysis.
+
+## 2026-11-28: Pre-specified secondary analyses (S3, RQ2, RQ3, RQ4) on M1 v2c.1 - descriptive/exploratory
+- Results: results/S3_align_rates_..._2057.csv, RQ2_intact_support_..._2058.csv, RQ3_intended_performance_..._2059.csv,
+  RQ4_human_comparison_..._2059.csv (all v2c.1, 2026-11-28).
+- Implementation deviation (RQ2 only, exploratory): v1.2 specified a weighted mixed model; statsmodels mixedlm does
+  not support observation weights, so RQ2 used WLS with actor-clustered SEs; the interaction is the difference of
+  the -2..+2 trend contrasts (strict minus agree).
+- S3 align rates (strict): audio s0->s4 face 0.51->0.23, voice 0.32->0.16, OTHER 0.17->0.61;
+  visual s0->s4 face 0.51->0.42, voice 0.32->0.31 (stable), other 0.17->0.27.
+  -> under audio degradation predictions move to third classes, not to the face label; H2 reflects loss of face
+  support with voice support maintained, rather than an active increase in voice support.
+- RQ3 accuracy vs intended: audio s4 collapses accuracy for ALL patterns (strict face=intended 0.80->0.16,
+  voice=intended 0.80->0.15, agree common=intended 0.89->0.16); visual s4 only moderate (0.62 / 0.61 / 0.73).
+  -> M1's decisions depend predominantly on audio; it does not fall back on the face when audio is degraded.
+- RQ2 (exploratory): interaction strict-agree positive for both modalities (audio 5.92, SE 0.67; visual 1.05,
+  SE 0.27; p < 0.001): support for the non-degraded modality's emotion declines less in conflict than in agreement;
+  under visual degradation, support for the voice emotion in strict clips is stable (trend ~0). Associational.
+- RQ4: C1 human face-following 0.575 vs model clean face-align 0.508; C2 Spearman human vs model clean MPI 0.638
+  (actor bootstrap CI 0.588-0.682); C3 delta-agreement vs MPI: human 0.589, model 0.469. Interpretation: the
+  model's clean preference tracks stimulus properties that also shape human judgements; not evidence of
+  human-like integration.
+- Working (exploratory) hypothesis for H1: degraded HuBERT representations act as misleading rather than
+  low-confidence evidence. To be examined next with labelled post-hoc analyses.
+
+## 2026-11-28: POST-HOC EXPLORATORY E1-E3 (after confirmatory and secondary results)
+- Results: results/posthoc_E1_entropy_..._2111.csv, posthoc_E2_confidence_..._2112.csv, posthoc_E3_class_distribution_..._2113.csv.
+- M2-A (audio expert) under audio degradation: accuracy vs intended 0.72 -> 0.19 (s4); mean entropy 0.65 -> 0.57
+  (LOWER than clean at s3/s4; max 1.79); wrong-with-confidence>0.5 20% -> 80%; predicted SAD share 18% -> 76%
+  (FEA 24%). -> degraded audio is confidently wrong, collapsing to SAD.
+- M1 under audio degradation shows the same collapse (SAD 74-79% at s3-s4).
+- M2-V under visual degradation: entropy 1.21 -> 1.27 (slightly higher), confident-wrong 14% -> 20%, gradual drift
+  toward HAP; no collapse.
+- Exploratory interpretation: explains why PoE also failed H1 (its reweighting requires flatter posteriors).
+  Construct-validity issue: pink noise carries no emotional content at signal level (v2a), but at the HuBERT
+  representation level strong noise acts like a competing "sad" cue. Possible (unverified) acoustic account:
+  masking of pitch/energy dynamics resembles flat, low-energy (sad-like) speech.
+- Next post-hoc check E4: audio-degradation MPI trend split by whether SAD is the voice or face label.
+
+## 2026-11-28: POST-HOC EXPLORATORY E4 - SAD-role groups (predictions for the pattern were written down before running)
+- Result: results/posthoc_E4_sad_groups_v2c.1_20261128-2122.csv. Audio degradation, M1, strict clips.
+- A (VoiceVote=SAD, n 83): dlogp(face) -1.74, dlogp(voice) +2.54, dMPI(s4-s0) -4.28.
+  B (FaceVote=SAD, n 99): dlogp(face) +4.09, dlogp(voice) -2.98, dMPI +7.07.
+  D (no SAD, n 479): dlogp(face) -4.01, dlogp(voice) -3.11, dMPI -0.90 (MPI 1.70 -> 1.93 at s1, then decline);
+  predicted SAD share at s4: 0.68 / 0.88 / 0.70. All pre-written directional predictions matched; decomposition
+  check exact. Weighted mean dMPI of the three groups = -0.13 = overall s4-s0.
+- Exploratory conclusion: the H1 null is a mixture of class-biased effects (SAD collapse pushing MPI in opposite
+  directions in A and B, plus reduced support for both labels in D, with face support falling more), not a clean
+  test of reliability reweighting. Representation-level construct-validity limitation of the audio degradation.
+- Not examined (to avoid further forking paths): why face labels lose more support than voice labels in D
+  (possibly because ANG/HAP predictions vanish under strong noise, E3).
+- Future-work idea (not run): estimate degradation-induced class bias on agreement clips and use it to correct
+  MPI in conflict clips.
+
+## 2026-11-28: POST-HOC EXPLORATORY E5 - group D by class (final exploratory analysis)
+- Result: results/posthoc_E5_groupD_by_class_v2c.1_20261128-2138.csv (M1, audio s0 -> s4, group D n 479).
+- Role-free change in log p by class: ANG -7.84, HAP -3.56, DIS -0.59, FEA +2.68.
+- Label counts face/voice: ANG 128/196, DIS 152/119, FEA 67/146, HAP 132/18.
+- Per class, decline larger when the class is the FACE label: ANG -10.04 vs -8.16; DIS -1.48 vs -1.14;
+  FEA +0.92 vs +2.14; HAP -3.60 vs -3.79.
+- Composition standardisation: dlogp(face) observed -4.01; with the voice-label class mix -4.33; dlogp(voice) -3.11.
+  -> Pre-written prediction 4 FAILED: label-class composition does not explain the larger face-label decline.
+- Plausible but untested account: at s4 M1's output is dominated by degraded audio and no longer reflects facial
+  evidence, so the face label's clean advantage (MPI s0 1.70 in group D) is lost (consistent with RQ3).
+- Exploratory analyses CLOSED here (E1-E5). Summary statement drafted for the results chapter.
+
 ## Next
-- Archive lr 1e-3 predictions, retrain with lr 1e-4, verify; then open the analysis notebook (H1/H2 first).
+- Results summary (4 layers: confirmatory, robustness/sensitivity, pre-specified secondary, exploratory) and Discussion outline; update concept document / supervisor report.
