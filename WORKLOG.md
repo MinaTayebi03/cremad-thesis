@@ -396,3 +396,5 @@ listed in results_log.csv, protocol decisions in protocol/.
 - Snapshot before changes: 6434ead. Restructure: b4d99ba (NB_FILES fixed, Extract_Features_v2c and Train_v2c moved to notebooks/archive, README added, final predictions added in predictions/).
 - sha256 of the 10 embedding files (+ audio/files.csv, visual/n_frames.npy): results/embedding_file_hashes_v2c.1_20261217-2322.csv. Embedding files stay on Drive.
 - Secret scan of notebooks: no tokens.
+
+- Note (2026-12-17): the late hash registration for PROTOCOL_FREEZE_v2c_25112026.md was run twice (results/late_hash_registration_v2c_25112026_*_0028.json and *_0029.json); the two files have identical content (sha256 c5455a0f5448b107e61cfafdcd3107ca778dc3c8ef50564327f24a4bde6ce08d). Both are kept; the log is not edited.
