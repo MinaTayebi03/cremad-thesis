@@ -60,7 +60,7 @@ WORKLOG.md      Dated record of decisions, results and deviations
 
 Note: the file `PROTOCOL_ADDENDUM_v2c1_25112026.md` and the protocol `PROTOCOL_FREEZE_v2c.1_28112026.md` are two different documents. `PROTOCOL_FREEZE_v2c_DRAFT_18112026.md` is a draft kept for the record and has no binding status.
 
-[CONFIRM: state which of the two v2c files (18 Nov, 25 Nov) is binding and whether the second replaces the first.]
+The 25 Nov document governs all reported results; the 18 Nov document governed a first training pass whose outputs were inspected before the 25 Nov document was issued (see `WORKLOG.md`, 2026-11-25).
 
 **Deviation rule.** Anything decided after model outputs were seen is reported as a deviation, with the original analysis reported alongside it.
 
@@ -84,7 +84,7 @@ The notebooks run in Google Colab with Google Drive mounted. Paths use `BASE = /
 
 **Not in the repository**
 - The CREMA-D data. Obtain it from the dataset authors (Cao et al., 2014). The study used a mirror whose files were checked against the metadata and the official README (see `WORKLOG.md`, 2026-11-05). [CONFIRM: add the licence terms of CREMA-D and check that `data_frozen/` (human-rating-derived tables) may be shared before making the repository public.]
-- Embedding files (`features_v2c/`) and the final predictions (`predictions_v2c1/`); they are large and live on Drive. [CONFIRM: describe what `preds/oof_all.npz` contains and which training version it comes from.]
+- Embedding files (`features_v2c/`) and the final predictions (`predictions_v2c1/`); they are large and live on Drive. `preds/oof_all.npz` holds out-of-fold probabilities from the first training pass (`notebooks/archive/Train_v2c.ipynb`, protocol v2c of 18 Nov). It is kept for the record and is not used for any reported result; the final predictions are in `predictions/predictions_v2c.1_lr1e-4.npz`.
 
 ## 6. Integrity and reproducibility checks
 

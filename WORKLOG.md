@@ -383,3 +383,16 @@ listed in results_log.csv, protocol decisions in protocol/.
 
 ## Next
 - Results summary (4 layers: confirmatory, robustness/sensitivity, pre-specified secondary, exploratory) and Discussion outline; update concept document / supervisor report.
+
+## 2026-11-25: first training pass (protocol v2c of 18 Nov) and re-issued protocol (25 Nov) - recorded retrospectively on 2026-12-17
+- First pass (commit 6091737, 2026-11-25 11:12 UTC): M1/M2/M3 trained with notebooks/archive/Train_v2c.ipynb under PROTOCOL_FREEZE_v2c_18112026.md (batch 128, 20% validation actors, M3 as MLP heads with class-balanced CE). Inspected: M3 gate (audio 0.650, visual 0.522), R_model, descriptive clean BAcc (M1 0.757, M2-A 0.721, M2-V 0.488, PoE 0.774). No MPI, H1/H2 or other outcome was computed. Files: results/model_gate_and_diagnostics_v2c_20261125-1421.csv, preds/oof_all.npz.
+- Addendum v2c.1 (pre-MPI), commit fb728ff, 13:26 UTC: records what had been seen and that no MPI had been computed.
+- PROTOCOL_FREEZE_v2c_25112026.md first appears on GitHub in commit 8ee385a (17:36 UTC), about 6.4 h after the first pass. It specifies batch 64, 15% validation actors and M3 as logistic regression on the simple layer mean. Its status line says it was written before any main model was trained or evaluated; this is not accurate, because the first pass above had been run and its gate/R/descriptive results seen. It does not refer to the 18 Nov document or the first pass. Cause not recorded at the time (the working session had been interrupted and resumed, which may explain it).
+- All final results (gate 0.544 / 0.517 on 28 Nov, M1/M2, H1/H2) follow the 25 Nov specification plus the v2c.1 learning-rate addendum. The sha256 of the 25 Nov file was not recorded at the time; registered on 2026-12-17 (results/late_hash_registration_v2c_25112026_*).
+- Reported as a deviation: design details (batch size, validation share, M3 method) changed after the first-pass gate/R/descriptive accuracy had been seen; MPI had not been seen. First-pass results are kept and reported beside the final ones.
+
+## 2026-12-17: repository restructured
+- Found: NB_FILES in the snapshot cell lacked a comma, so Main_v2c_visual_embeddings and Main_v2c_M3_gate were never copied; the GitHub copy of M3_gate was an old failed run. Drive copies verified (gate 0.5437 / 0.5168, no errors; visual embeddings match the first run, abs diff 0).
+- Snapshot before changes: 6434ead. Restructure: b4d99ba (NB_FILES fixed, Extract_Features_v2c and Train_v2c moved to notebooks/archive, README added, final predictions added in predictions/).
+- sha256 of the 10 embedding files (+ audio/files.csv, visual/n_frames.npy): results/embedding_file_hashes_v2c.1_20261217-2322.csv. Embedding files stay on Drive.
+- Secret scan of notebooks: no tokens.
