@@ -1,0 +1,16 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+.env
+kaggle.json
+*token*
+# large local data (live on Drive, never in the repository)
+features_v2c/
+embeddings_v2c/
+*.npy
+*.wav
+*.flv
+*.mp3
+*.mp4
+*.zip

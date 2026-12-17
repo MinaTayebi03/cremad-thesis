@@ -1,0 +1,16 @@
+# Versions are those recorded in results/*_env_*.json and the Colab sessions of this study.
+# Packages without a pin were not version-logged at the time.
+torch==2.14.1
+transformers==5.22.1
+numpy==2.4.6
+scikit-learn==1.6.1
+scipy==1.16.3
+statsmodels==0.15.0
+opencv-python==4.14.0      # main visual extraction; the pilot used 5.0.0
+mediapipe==1.2.3           # pilot face boxes (results/pilot_visual_env_v2c_*.json)
+scikit-image==0.25.2
+opensmile==2.6.0
+pystoi==0.4.1
+pandas
+matplotlib
+joblib

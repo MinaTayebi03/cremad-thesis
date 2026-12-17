@@ -83,7 +83,7 @@ The notebooks run in Google Colab with Google Drive mounted. Paths use `BASE = /
 **Requirements.** Python 3 with PyTorch, `transformers`, `scikit-learn`, `statsmodels`, `scipy`, `pandas`, `numpy`, OpenCV and MediaPipe (face boxes). Versions used for each extraction run are saved in `results/*_env_*.json`. A GPU (Tesla T4) was used for extraction; training of the small heads runs on CPU.
 
 **Not in the repository**
-- The CREMA-D data. Obtain it from the dataset authors (Cao et al., 2014). The study used a mirror whose files were checked against the metadata and the official README (see `WORKLOG.md`, 2026-11-05). [CONFIRM: add the licence terms of CREMA-D and check that `data_frozen/` (human-rating-derived tables) may be shared before making the repository public.]
+- The CREMA-D data. Obtain it from the dataset authors (Cao et al., 2014). The study used a mirror whose files were checked against the metadata and the official README (see `WORKLOG.md`, 2026-11-05). CREMA-D is released under the Open Database License 1.0 (contents under the Database Contents License 1.0). The tables in `data_frozen/` are derived from its human ratings and are shared under the same ODbL 1.0, with attribution to Cao et al. (2014).
 - Embedding files (`features_v2c/` from the first pass and `embeddings_v2c/` from the final pipeline); they are large and live on Drive. Their sha256 are recorded in `results/embedding_file_hashes_*`.
 
 **Predictions in the repository.** The final predictions are in `predictions/predictions_v2c.1_lr1e-4.npz`. `preds/oof_all.npz` holds out-of-fold probabilities from the first training pass (`notebooks/archive/Train_v2c.ipynb`, protocol v2c of 18 Nov); it is kept for the record and is not used for any reported result.
@@ -107,8 +107,8 @@ The notebooks run in Google Colab with Google Drive mounted. Paths use `BASE = /
 
 Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A., & Verma, R. (2014). CREMA-D: Crowd-sourced emotional multimodal actors dataset. *IEEE Transactions on Affective Computing, 5*(4), 377-390.
 
-[CONFIRM: thesis citation, supervisor and institution, and a licence for the code.]
+Thesis citation: to be added after submission. **Licences:** the code in this repository is released under the MIT licence (see `LICENSE`); the derived data tables in `data_frozen/` are under ODbL 1.0 (see above).
 
 ## 9. Contact
 
-GitHub: `MinaTayebi03`  [CONFIRM: add name and contact details if wanted]
+GitHub: `MinaTayebi03`
