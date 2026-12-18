@@ -398,3 +398,10 @@ listed in results_log.csv, protocol decisions in protocol/.
 - Secret scan of notebooks: no tokens.
 
 - Note (2026-12-17): the late hash registration for PROTOCOL_FREEZE_v2c_25112026.md was run twice (results/late_hash_registration_v2c_25112026_*_0028.json and *_0029.json); the two files have identical content (sha256 c5455a0f5448b107e61cfafdcd3107ca778dc3c8ef50564327f24a4bde6ce08d). Both are kept; the log is not edited.
+
+## 2026-12-18: notebook cleanup, restored model/split cell, media outputs removed
+- Cleanup of all notebooks (English headings and comments, debug and commented-out cells removed): commits 9d46cde, 3542afe, 07393fc, fc97513, 31172e5, 5b8f59d, 416ea52, 0568460. No code that produces results was changed or re-run; outputs of result cells are as originally produced.
+- Restored the cell with the model classes, split_val, standardiser and predict in notebooks/Main_v2c_train_predict.ipynb (taken from commit 11710d6, identical in e222fa2). It had been replaced when train() was edited for lr 1e-4 and was missing from snapshots from 3a682ff on. Verified: n_train/n_val/n_test from split_val(k) equal those in training_log_lr1e-4 for all five folds.
+- Found: the determinism line in cell T2 of the training notebook compares a model with itself (always True), so it is not evidence of bit-identical re-runs. Not changed.
+- Removed embedded media from notebook outputs: one CREMA-D audio clip (Pilot_v2a_audio) and face-crop or video-frame images (Pilot_v2a_visual, Main_v2c_visual_embeddings, DatasetTesting). Earlier versions remain in the git history (repository public since 2026-12-17).
+- Hardware (from notebook outputs): audio embeddings on NVIDIA Tesla T4, visual embeddings on NVIDIA L4, model training (M1/M2) and analyses CPU only.
